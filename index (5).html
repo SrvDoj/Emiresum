@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emir Sariev | Computer Science Student & Developer</title>
+  <meta name="description" content="Portfolio of Emir Sariev, a Computer Science student at Pacific States University interested in programming and software development.">
+  <meta name="theme-color" content="#080D19">
+  <style>
+    /* ---------- Design tokens ---------- */
+    :root {
+      --bg: #080D19;
+      --surface: #0F1628;
+      --surface-2: #151D33;
+      --line: #1F2A44;
+      --text: #FFFFFF;
+      --muted: #A3ADC2;
+      --accent: #5B9BFF;
+      --accent-soft: rgba(91, 155, 255, 0.12);
+      --radius: 20px;
+      --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .container { width: min(1120px, 100% - 3rem); margin-inline: auto; }
+
+    section { padding: 6.5rem 0; }
+
+    h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 1.5rem; }
+    h3 { font-size: 1.25rem; }
+    p { margin: 0 0 1rem; color: var(--muted); max-width: 62ch; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      padding: .85rem 1.5rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .25s ease, background .25s ease, border-color .25s ease, color .25s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: #06101F; }
+    .btn-primary:hover { background: #7BB0FF; }
+    .btn-ghost { border-color: var(--line); color: var(--text); background: transparent; }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ---------- Header / navigation ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 13, 25, .85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .logo { font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
+    .logo span { color: var(--accent); }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .98rem;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 12px;
+      padding: .45rem .8rem;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    /* ---------- Home ---------- */
+    #home { padding: 5rem 0 6rem; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 5.6rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.5rem;
+    }
+    .hero .lead { font-size: 1.2rem; color: #D5DBE8; max-width: 52ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+
+    .portrait {
+      position: relative;
+      margin: 0;
+      aspect-ratio: 4 / 5;
+      border-radius: 32px 32px 140px 32px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+    }
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% 38%; /* keeps the face in frame */
+      transition: transform .8s ease;
+    }
+    .portrait:hover img { transform: scale(1.04); }
+    .portrait .fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      place-items: center;
+      font-size: 4rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .portrait.no-photo .fallback { display: grid; }
+    .portrait.no-photo img { display: none; }
+
+    /* One orchestrated entrance on page load (hero only) */
+    .hero > * { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+    .hero > *:nth-child(2) { animation-delay: .15s; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ---------- About ---------- */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .facts li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .facts span:first-child { color: var(--muted); }
+    .facts span:last-child { font-weight: 600; text-align: right; }
+
+    /* ---------- Projects ---------- */
+    .project {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      transition: border-color .3s ease;
+    }
+    .project:hover { border-color: rgba(91, 155, 255, .5); }
+    .project-head { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .tag {
+      font-family: var(--mono);
+      font-size: .85rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: .25rem .8rem;
+    }
+    .project-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+
+    /* Hidden by default; JavaScript adds the "open" class to show it */
+    .project-details {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .45s ease, margin-top .45s ease;
+      margin-top: 0;
+    }
+    .project-details.open { grid-template-rows: 1fr; margin-top: 2rem; }
+    .project-details-inner { overflow: hidden; }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--line);
+    }
+    .detail-grid div {
+      background: var(--surface-2);
+      border-radius: 16px;
+      padding: 1.4rem;
+    }
+    .detail-grid h4 { margin: 0 0 .6rem; font-size: 1.05rem; }
+    .detail-grid p { margin: 0; font-size: .98rem; }
+
+    /* ---------- Skills ---------- */
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .skill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: transform .3s ease, border-color .3s ease;
+    }
+    .skill:hover { transform: translateY(-6px); border-color: rgba(91, 155, 255, .5); }
+    .skill-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+    .skill p { margin: .5rem 0 0; font-size: .98rem; }
+
+    /* ---------- Contact ---------- */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: clamp(2rem, 6vw, 4rem);
+    }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid var(--line); padding: 2rem 0; }
+    footer p { margin: 0; font-size: .95rem; max-width: none; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      section { padding: 4.5rem 0; }
+      .hero, .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .portrait { max-width: 380px; }
+      .skills, .detail-grid { grid-template-columns: 1fr; }
+      .menu-toggle { display: inline-block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        padding: .5rem 1.5rem 1rem;
+      }
+      .nav-links.show { display: flex; }
+      .nav-links a { display: block; padding: .8rem 0; }
+      .project { padding: 1.75rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="container nav" aria-label="Main navigation">
+      <a href="#home" class="logo">Emir <span>Sariev</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+    <section id="home" aria-label="Introduction">
+      <div class="container hero">
+        <div>
+          <h1>Emir Sariev</h1>
+          <p class="lead">
+            I'm a Computer Science student at Pacific States University. I'm interested in programming,
+            technology, and software development, and I like building tools that make everyday life easier.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View My Projects</a>
+            <a class="btn btn-ghost"
+               href="https://1drv.ms/w/c/b7a8ccb5ab7659f3/IQACPW5nU2bJQ5_tYXniPmAMAcJu11BF6MBdjrJqhb4uGmU?e=4MYbJy"
+               target="_blank" rel="noopener noreferrer">View My Résumé</a>
+          </div>
+        </div>
+
+        <figure class="portrait" id="portrait">
+          <!-- Put your photo in the same folder as index.html and name it profile.jpg -->
+          <img src="profile.jpg" alt="Portrait of Emir Sariev" width="800" height="1000"
+               onerror="document.getElementById('portrait').classList.add('no-photo')">
+          <span class="fallback" aria-hidden="true">ES</span>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container about-grid">
+        <div>
+          <h2>About me</h2>
+          <p>
+            Hello! My name is Emir, and I study Computer Science at Pacific States University.
+            I enjoy learning how software works and using code to solve real problems.
+          </p>
+          <p>
+            So far I have learned Python and HTML, and I use GitHub to keep my work organized.
+            My main project is a Telegram bot for a school student council. I am still learning,
+            and I want to keep improving my skills and build more useful software.
+          </p>
+        </div>
+        <ul class="facts" aria-label="Quick facts">
+          <li><span>University</span><span>Pacific States University</span></li>
+          <li><span>Field of study</span><span>Computer Science</span></li>
+          <li><span>Languages and tools</span><span>Python, HTML, GitHub</span></li>
+          <li><span>Interests</span><span>Programming, technology, software</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container">
+        <h2>Projects</h2>
+
+        <article class="project">
+          <div class="project-head">
+            <h3>Telegram Student Council Bot</h3>
+            <div class="tags" aria-label="Technologies used">
+              <span class="tag">Python</span>
+              <span class="tag">Telegram Bot API</span>
+            </div>
+          </div>
+
+          <p>
+            A Telegram bot made for a school student council. It helps students find information
+            about different academic subjects and topics, right inside the chat app they already use.
+          </p>
+
+          <div class="project-actions">
+            <!-- The JavaScript function toggleProjectDetails() runs when this button is clicked -->
+            <button class="btn btn-primary" id="exploreBtn" type="button"
+                    aria-expanded="false" aria-controls="projectDetails"
+                    onclick="toggleProjectDetails()">Explore Project</button>
+            <a class="btn btn-ghost" href="https://github.com/SrvDoj" target="_blank" rel="noopener noreferrer">View my GitHub</a>
+          </div>
+
+          <!-- Extra information: hidden until the button is clicked -->
+          <div class="project-details" id="projectDetails">
+            <div class="project-details-inner">
+              <div class="detail-grid">
+                <div>
+                  <h4>What it does</h4>
+                  <p>Answers student questions and points them to information about academic subjects and topics.</p>
+                </div>
+                <div>
+                  <h4>Why I created it</h4>
+                  <p>Students often need to look in many places for school information. I wanted to put it in one easy place.</p>
+                </div>
+                <div>
+                  <h4>My contribution</h4>
+                  <p>I developed the bot with Python and the Telegram Bot API.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container">
+        <h2>Skills</h2>
+        <div class="skills">
+          <div class="skill">
+            <div class="skill-icon" aria-hidden="true">Py</div>
+            <h3>Python</h3>
+            <p>Used to build my Telegram bot and practice programming logic.</p>
+          </div>
+          <div class="skill">
+            <div class="skill-icon" aria-hidden="true">&lt;/&gt;</div>
+            <h3>HTML</h3>
+            <p>Used to structure web pages, including this portfolio.</p>
+          </div>
+          <div class="skill">
+            <div class="skill-icon" aria-hidden="true">Git</div>
+            <h3>GitHub</h3>
+            <p>Used to store my code and publish my work online.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <h2>Let's connect</h2>
+          <p>
+            I'm always happy to talk about programming, technology, or student projects.
+            Feel free to reach out through GitHub or Instagram.
+          </p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="https://github.com/SrvDoj" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn-ghost" href="https://www.instagram.com/sariev.wav/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> Emir Sariev. Built with HTML, CSS, and JavaScript.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================
+       INTERACTIVE FEATURE: "Explore Project" toggle
+       -----------------------------------------------------
+       toggleProjectDetails() is called every time the
+       button is clicked (see onclick in the HTML above).
+       ===================================================== */
+    function toggleProjectDetails() {
+      // 1. Find the elements we need to change
+      var details = document.getElementById("projectDetails");
+      var button = document.getElementById("exploreBtn");
+
+      // 2. IF / ELSE conditional:
+      //    Check whether the details are currently visible
+      //    (visible means the element has the CSS class "open").
+      if (details.classList.contains("open")) {
+        // The details are visible, so hide them
+        details.classList.remove("open");
+        button.textContent = "Explore Project";
+        button.setAttribute("aria-expanded", "false");
+      } else {
+        // The details are hidden, so show them
+        details.classList.add("open");
+        button.textContent = "Hide Details";
+        button.setAttribute("aria-expanded", "true");
+      }
+    }
+
+    /* Mobile menu: open and close the navigation links */
+    var menuToggle = document.getElementById("menuToggle");
+    var navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", function () {
+      var isOpen = navLinks.classList.toggle("show");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    // Close the mobile menu after choosing a link
+    navLinks.addEventListener("click", function (event) {
+      if (event.target.tagName === "A") {
+        navLinks.classList.remove("show");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    // Keep the footer year current
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
